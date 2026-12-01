@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Mi CV — David Biurrun</title>
+  <link rel="stylesheet" href="style/style.css">
+</head>
+<body>
+  <main class="cv">
+    <header class="cv-header">
+      <img
+        class="cv-photo"
+        src="img/profile.jpg"
+        alt="Foto de perfil"
+        width="140"
+        height="140"
+      >
+      <div class="cv-intro">
+        <h1>David Biurrun</h1>
+        <p><strong>🟢 Disponible para prácticas de empresa</strong></p>
+        <p class="cv-role">Estudiante de Ingeniería Informática · UPNA</p>
+        <p class="cv-bio">
+          Estudiante de 2.º curso del Grado en Ingeniería Informática, interesado en el desarrollo de software y las tecnologías web.
+        </p>
+        <a class="btn-contact" href="mailto:biurrun180516@e.unavarra.es">
+          Contáctame
+        </a>
+        <p class="cv-social">
+          <a href="https://github.com" target="_blank">GitHub</a> · 
+          <a href="https://linkedin.com" target="_blank">LinkedIn</a>
+        </p>
+      </div>
+    </header>
+
+    <h2>Formación</h2>
+    <ul>
+      <li><strong>Grado en Ingeniería Informática</strong> · Universidad Pública de Navarra (UPNA)</li>
+    </ul>
+
+    <hr>
+
+    <h2>Habilidades</h2>
+    <ul>
+      <li>HTML y CSS</li>
+      <li>Git (control de versiones)</li>
+      <li>Programación en Java y Python</li>
+    </ul>
+
+    <hr>
+
+    <h2>Idiomas</h2>
+    <ul>
+      <li><strong>Español:</strong> Nativo</li>
+      <li><strong>Inglés:</strong> Nivel B2</li>
+    </ul>
+
+    <hr>
+
+    <h2>Proyectos destacados</h2>
+    <ul>
+      <li><strong>Web CV Personal:</strong> Desarrollo frontend y control de versiones con Git.</li>
+      <li><strong>Gestor de tareas:</strong> Aplicación de consola en Python/Java.</li>
+    </ul>
+
+    <hr>
+
+    <h2>Experiencia y Actividades</h2>
+    <ul>
+      <li><strong>Hackathon UPNA:</strong> Participante en desarrollo rápido de prototipos.</li>
+    </ul>
+
+    <hr>
+
+    <footer>
+      <p><small>© 2026 David Biurrun · Grado en Ingeniería Informática (UPNA)</small></p>
+    </footer>
+  </main>
+
+  <canvas id="fireworks" style="position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999;"></canvas>
+  <script>
+    const canvas = document.getElementById('fireworks');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    window.addEventListener('resize', () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    });
+
+    const particles = [];
+    const colors = ['#ff3b30', '#ff9500', '#ffcc00', '#34c759', '#007aff', '#af52de', '#ff2d55'];
+
+    function createFirework(x, y) {
+      const color = colors[Math.floor(Math.random() * colors.length)];
+      for (let i = 0; i < 45; i++) {
+        const angle = (Math.PI * 2 * i) / 45;
+        const speed = Math.random() * 4 + 1.5;
+        particles.push({
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          alpha: 1,
+          color
+        });
+      }
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.05;
+        p.alpha -= 0.015;
+        ctx.globalAlpha = p.alpha;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 3, 0, Math.PI * 2);
+        ctx.fill();
+        if (p.alpha <= 0) particles.splice(i, 1);
+      }
+      requestAnimationFrame(animate);
+    }
+
+    window.addEventListener('click', (e) => createFirework(e.clientX, e.clientY));
+    animate();
+  </script>
+</body>
+</html>
